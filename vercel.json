@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/data/api/index.py" }
+    { "source": "/(.*)", "destination": "/api/index.py" }
   ]
 }
+
