@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ data.city }} Turist Gid — Interaktiv Yo'riqnoma</title>
+  <style>
+    :root {
+      --bg: #050b18;
+      --bg-soft: #0b1528;
+      --card: rgba(15, 23, 42, 0.72);
+      --card-solid: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --border: rgba(148, 163, 184, 0.16);
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --bg-soft: #e2e8f0;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --border: rgba(15, 23, 42, 0.1);
+      --shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+      animation: fadeDown 0.6s ease both;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 16px var(--accent);
+      animation: pulseDot 2.2s infinite;
+    }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      padding: 56px 36px;
+      margin-bottom: 32px;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(120deg, rgba(5, 11, 24, 0.86) 0%, rgba(15, 23, 42, 0.68) 60%, rgba(56, 189, 248, 0.22) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Palace_of_Khudayar_Khan_in_Kokand.jpg/1280px-Palace_of_Khudayar_Khan_in_Kokand.jpg') center/cover no-repeat;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.75s ease both;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      max-width: 640px;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .stat-pill {
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+      animation: fadeUp 0.85s ease both;
+    }
+    .controls input, .controls select, .review-form input, .review-form textarea {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .controls input:focus, .controls select:focus, .review-form input:focus, .review-form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    .controls input { flex: 1; min-width: 240px; }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    button:hover { transform: translateY(-2px); }
+    button:active { transform: translateY(0); }
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+      margin-bottom: 44px;
+    }
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(26px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s, opacity 0.5s ease;
+    }
+    .card.visible { opacity: 1; transform: translateY(0); }
+    .card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 26px 50px rgba(0, 0, 0, 0.55);
+    }
+    .card-media {
+      position: relative;
+      height: 205px;
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card:hover .card-media img { transform: scale(1.09); }
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(5, 11, 24, 0.72);
+      backdrop-filter: blur(8px);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .card-rating {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(5, 11, 24, 0.78);
+      color: #fbbf24;
+    }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-body h3 { font-size: 1.2rem; font-weight: 700; }
+    .card-meta { color: var(--muted); font-size: 0.85rem; }
+    .card-desc { font-size: 0.92rem; color: var(--muted); flex: 1; }
+    .card-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+      animation: fadeIn 0.25s ease both;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+      animation: modalPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .modal-hero {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+    }
+    .modal-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      padding: 0;
+      font-size: 1.2rem;
+      background: rgba(5, 11, 24, 0.78);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .modal-content { padding: 24px; display: grid; gap: 16px; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .info-tile {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+    .info-tile span { display: block; color: var(--muted); font-size: 0.76rem; margin-bottom: 2px; }
+    .highlight-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .highlight-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    /* Review Box */
+    .review-box {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .review-form { display: grid; gap: 12px; margin-top: 14px; }
+    #statusMsg { margin-top: 10px; font-size: 0.92rem; color: var(--accent); font-weight: 600; }
+
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.92) translateY(18px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.7; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>{{ data.city }} Turist Gid</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-ghost" onclick="toggleTheme()" id="themeBtn">☀️ Yorug' rejim</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>{{ data.city }}ni yangicha kashf eting</h1>
+      <p>Qadimiy xonlik poytaxtining eng sara tarixiy obidalari, ularning ichki tarixi, ish vaqtlari va {{ data.bot_name }} aqlli yordamchisi bir joyda.</p>
+      <div class="hero-stats">
+        <div class="stat-pill">🏛️ {{ data.places | length }} ta mashhur obida</div>
+        <div class="stat-pill">🤖 {{ data.bot_name }}</div>
+        <div class="stat-pill">📍 Farg'ona vodiysi, {{ data.country }}</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <input id="searchInput" type="text" placeholder="Joy nomi, tarixi yoki toifa bo'yicha qidiring..." oninput="filterPlaces()" />
+      <select id="categorySelect" onchange="filterPlaces()">
+        <option value="">Barcha toifalar</option>
+        {% for p in data.places %}
+          <option value="{{ p.category }}">{{ p.category }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="grid" id="placesGrid">
+      {% for p in data.places %}
+      <article class="card place-card"
+               data-id="{{ p.id }}"
+               data-name="{{ p.name | lower }}"
+               data-category="{{ p.category }}"
+               style="transition-delay: {{ loop.index0 * 90 }}ms;"
+               onclick="openModal({{ p.id }})">
+        <div class="card-media" style="background: {{ p.fallback_color }};">
+          <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" onerror="this.style.opacity='0'" />
+          <span class="card-badge">{{ p.category }}</span>
+          <span class="card-rating">★ {{ p.rating }}</span>
+        </div>
+        <div class="card-body">
+          <h3>{{ p.name }}</h3>
+          <p class="card-meta">📍 {{ p.address }} · 🕒 {{ p.hours }}</p>
+          <p class="card-desc">{{ p.description }}</p>
+          <div class="card-footer">
+            <span>Batafsil ichiga kirish</span>
+            <span>→</span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <section class="review-box">
+      <h2>Sayyohlar fikri / savoli (Supabase bazasiga)</h2>
+      <p class="card-meta">Taklif yoki savolingizni qoldiring — u avtomatik Supabase ma'lumotlar bazasiga saqlanadi.</p>
+      <form class="review-form" onsubmit="submitReview(event)">
+        <input id="touristName" type="text" placeholder="Ismingiz" required />
+        <input id="placeName" type="text" placeholder="Qaysi joy haqida? (masalan: Xudoyorxon o'rdasi)" />
+        <textarea id="commentText" rows="3" placeholder="Fikr yoki savolingizni yozing..." required></textarea>
+        <button class="btn-primary" type="submit">Fikrni yuborish</button>
+      </form>
+      <div id="statusMsg"></div>
+    </section>
+  </div>
+
+  <!-- Batafsil Modal -->
+  <div class="modal-backdrop" id="placeModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-hero" id="modalHero">
+        <img id="modalImg" src="" alt="" onerror="this.style.opacity='0'" />
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-content">
+        <div>
+          <span class="card-badge" style="position:static; display:inline-block; margin-bottom:8px;" id="modalCategory"></span>
+          <h2 id="modalTitle" style="font-size:1.65rem;"></h2>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-tile"><span>📍 Manzil</span><strong id="modalAddress"></strong></div>
+          <div class="info-tile"><span>🕒 Ish vaqti</span><strong id="modalHours"></strong></div>
+          <div class="info-tile"><span>🏛️ Qurilgan davri</span><strong id="modalBuilt"></strong></div>
+          <div class="info-tile"><span>🎟️ Kirish</span><strong id="modalTicket"></strong></div>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom:6px;">Tarixi va tafsilotlar</h4>
+          <p id="modalHistory" style="color:var(--muted); font-size:0.95rem;"></p>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom:8px;">Asosiy diqqatga sazovor jihatlari</h4>
+          <div class="highlight-list" id="modalHighlights"></div>
+        </div>
+
+        <div class="info-tile" style="border-color: rgba(56,189,248,0.35);">
+          <span>💡 Sayyohlar uchun maslahat</span>
+          <strong id="modalTips" style="font-weight:500;"></strong>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="closeModal()">Tushunarli</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PLACES = {{ data.places | tojson }};
+
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light");
+      document.getElementById("themeBtn").textContent = isLight ? "🌙 Qorong'i rejim" : "☀️ Yorug' rejim";
+    }
+
+    function filterPlaces() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categorySelect").value;
+      document.querySelectorAll(".place-card").forEach(card => {
+        const nameMatch = card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q);
+        const catMatch = !cat || card.dataset.category === cat;
+        card.style.display = (nameMatch && catMatch) ? "flex" : "none";
+      });
+    }
+
+    function openModal(id) {
+      const place = PLACES.find(p => p.id === id);
+      if (!place) return;
+      document.getElementById("modalHero").style.background = place.fallback_color;
+      const img = document.getElementById("modalImg");
+      img.style.opacity = "1";
+      img.src = place.image;
+      img.alt = place.name;
+
+      document.getElementById("modalCategory").textContent = place.category;
+      document.getElementById("modalTitle").textContent = place.name;
+      document.getElementById("modalAddress").textContent = place.address;
+      document.getElementById("modalHours").textContent = place.hours;
+      document.getElementById("modalBuilt").textContent = place.built || "—";
+      document.getElementById("modalTicket").textContent = place.ticket || "—";
+      document.getElementById("modalHistory").textContent = place.history + " " + place.description;
+      document.getElementById("modalTips").textContent = place.tips;
+
+      const hl = document.getElementById("modalHighlights");
+      hl.innerHTML = "";
+      (place.highlights || []).forEach(item => {
+        const chip = document.createElement("span");
+        chip.className = "highlight-chip";
+        chip.textContent = "✦ " + item;
+        hl.appendChild(chip);
+      });
+
+      document.getElementById("placeModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("placeModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    async function submitReview(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById("statusMsg");
+      statusEl.textContent = "Yuborilmoqda...";
+
+      const payload = {
+        tourist_name: document.getElementById("touristName").value,
+        place_name: document.getElementById("placeName").value,
+        comment: document.getElementById("commentText").value
+      };
+
+      const res = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.ok) {
+        statusEl.textContent = "Qabul qilindi! Fikringiz uchun rahmat.";
+        e.target.reset();
+      } else {
+        statusEl.textContent = data.error || "Xatolik yuz berdi.";
+      }
+    }
+  </script>
+</body>
+</html>

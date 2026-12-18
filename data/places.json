@@ -1,0 +1,89 @@
+{
+  "city": "Qo'qon",
+  "country": "O'zbekiston",
+  "currency": "UZS",
+  "bot_name": "@QoqonTuristGidBot",
+  "places": [
+    {
+      "id": 1,
+      "name": "Xudoyorxon o'rdasi",
+      "category": "Tarixiy obida",
+      "address": "Istiqlol ko'chasi, 2-uy, Qo'qon",
+      "hours": "09:00 - 18:00",
+      "ticket": "Mahalliy: 10 000 so'm | Chet ellik: 40 000 so'm",
+      "rating": 4.9,
+      "built": "1863–1873",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Palace_of_Khudayar_Khan_in_Kokand.jpg/1280px-Palace_of_Khudayar_Khan_in_Kokand.jpg",
+      "fallback_color": "linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 100%)",
+      "description": "XIX asrda Qo'qon xonligi hukmdori Xudoyorxon tomonidan bunyod etilgan muhtasham saroy. «Farg'ona marvaridi» deb ataluvchi bu majmua rang-barang koshinkor bezaklari, ulkan kirish darvozasi va ichki hovlilari bilan ajralib turadi.",
+      "history": "Saroy 4 gektar maydonni egallagan va dastlab 7 ta hovli hamda 114 ta xonadan iborat bo'lgan. Hozirda uning ichida Qo'qon o'lkashunoslik muzeyi faoliyat yuritadi.",
+      "highlights": [
+        "Rang-barang sirlangan koshinlar",
+        "O'lkashunoslik muzeyi",
+        "Tarixiy taxt zali",
+        "Fotozona uchun eng zo'r burchaklar"
+      ],
+      "tips": "Ertalab 09:00-11:00 oralig'ida yoki quyosh botishidan oldin borilsa, koshinlar rangi suratlarda juda yorqin chiqadi."
+    },
+    {
+      "id": 2,
+      "name": "Modarixon maqbarasi",
+      "category": "Maqbara",
+      "address": "Qo'qon tarixiy markazi",
+      "hours": "09:00 - 18:00",
+      "ticket": "Bepul / ixtiyoriy ehson",
+      "rating": 4.8,
+      "built": "1825",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Modari_Khan_Mausoleum_in_Kokand.jpg/1024px-Modari_Khan_Mausoleum_in_Kokand.jpg",
+      "fallback_color": "linear-gradient(135deg, #06b6d4 0%, #0f172a 100%)",
+      "description": "Xonlik davri me'morchiligining noyob namunasi. Umarxonning onasi uchun qurilgan ushbu maqbara moviy gumbazi va nozik koshinkor naqshlari bilan sayyohlarni o'ziga tortadi.",
+      "history": "Maqbara XIX asr boshlarida o'sha davrning mohir ustalari tomonidan bunyod etilgan. Kirish peshtoqi geometrik va o'simliksimon naqshlar bilan bezatilgan.",
+      "highlights": [
+        "Moviy sirli gumbaz",
+        "Qadimiy ganch o'ymakorligi",
+        "Tinch va osuda hovli"
+      ],
+      "tips": "Daxmai Shohon majmuasi bilan yonma-yon joylashgan, ikkalasini bitta piyoda sayohatda ko'rish mumkin."
+    },
+    {
+      "id": 3,
+      "name": "Jome masjidi",
+      "category": "Me'moriy majmua",
+      "address": "Chorsu maydoni yaqinida, Qo'qon",
+      "hours": "05:00 - 21:00",
+      "ticket": "Bepul",
+      "rating": 4.9,
+      "built": "1809–1812",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Jami_Mosque_in_Kokand.jpg/1280px-Jami_Mosque_in_Kokand.jpg",
+      "fallback_color": "linear-gradient(135deg, #2563eb 0%, #0f172a 100%)",
+      "description": "Ulkan ayvoni va 98 ta o'ymakor yog'och ustunlari bilan mashhur bo'lgan tarixiy masjid. Majmua tarkibida 22 metrli minora va hunarmandchilik markazi ham bor.",
+      "history": "Qo'qon xoni Umarxon davrida qurilgan. Ayvon shiftidagi rang-barang islimiy naqshlar 200 yildan ortiq vaqtdan beri o'z jilosini yo'qotmagan.",
+      "highlights": [
+        "98 ta naqshinkor ustun",
+        "22 metrlik minora",
+        "Amaliy san'at muzeyi"
+      ],
+      "tips": "Ichki qismiga kirishda odob va yopiqroq kiyinish qoidalariga e'tibor bering."
+    },
+    {
+      "id": 4,
+      "name": "Daxmai Shohon majmuasi",
+      "category": "Tarixiy majmua",
+      "address": "Qo'qon shahri, eski shahar qismi",
+      "hours": "09:00 - 18:00",
+      "ticket": "Bepul",
+      "rating": 4.7,
+      "built": "1825",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Dakhma-i-Shakhon_in_Kokand.jpg/1024px-Dakhma-i-Shakhon_in_Kokand.jpg",
+      "fallback_color": "linear-gradient(135deg, #3b82f6 0%, #1e1b4b 100%)",
+      "description": "Qo'qon xonlari sulolasiga mansub maqbaralar joylashgan qadimiy me'moriy majmua. Darvozasidagi nafis yog'och o'ymakorligi alohida e'tiborga loyiq.",
+      "history": "Bu yerda Umarxon, uning rafiqasi shoira Nodirabegim hamda xonlikning boshqa vakillari dafn etilgan.",
+      "highlights": [
+        "Sulolaviy maqbaralar",
+        "Yog'och o'ymakorligi darvozasi",
+        "Tarixiy xotira maydoni"
+      ],
+      "tips": "Tarixiy ma'lumotlarni yanada chuqurroq bilish uchun mahalliy gid yoki Telegram botimizdan foydalaning."
+    }
+  ]
+}
